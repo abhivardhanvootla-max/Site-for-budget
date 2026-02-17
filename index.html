@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhi's Budget Planner</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 95%;
+    max-width: 500px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ffcc;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+}
+
+.result p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.green { color: #00ff99; }
+.red { color: #ff4d4d; }
+.yellow { color: #ffd700; }
+
+.footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💰 Monthly Budget Planner</h1>
+
+    <input type="number" id="income" placeholder="Enter Monthly Income">
+    <input type="number" id="rent" placeholder="Rent">
+    <input type="number" id="food" placeholder="Food">
+    <input type="number" id="travel" placeholder="Travel">
+    <input type="number" id="other" placeholder="Other Expenses">
+
+    <button onclick="calculateBudget()">Calculate</button>
+
+    <div class="result" id="resultBox" style="display:none;">
+        <p>Total Income: ₹ <span id="totalIncome"></span></p>
+        <p>Total Expenses: ₹ <span id="totalExpenses"></span></p>
+        <p>Savings: ₹ <span id="savings"></span></p>
+        <p id="statusMessage"></p>
+    </div>
+
+    <div class="footer">
+        Made by Abhi ❤️
+    </div>
+</div>
+
+<script>
+function calculateBudget() {
+    let income = parseFloat(document.getElementById("income").value) || 0;
+    let rent = parseFloat(document.getElementById("rent").value) || 0;
+    let food = parseFloat(document.getElementById("food").value) || 0;
+    let travel = parseFloat(document.getElementById("travel").value) || 0;
+    let other = parseFloat(document.getElementById("other").value) || 0;
+
+    let totalExpenses = rent + food + travel + other;
+    let savings = income - totalExpenses;
+
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("totalIncome").innerText = income;
+    document.getElementById("totalExpenses").innerText = totalExpenses;
+    document.getElementById("savings").innerText = savings;
+
+    let status = document.getElementById("statusMessage");
+
+    if (savings > 0) {
+        status.innerHTML = "Great job! You're saving money 💚";
+        status.className = "green";
+    } else if (savings === 0) {
+        status.innerHTML = "You're balanced ⚖️";
+        status.className = "yellow";
+    } else {
+        status.innerHTML = "You're overspending! ⚠️";
+        status.className = "red";
+    }
+}
+</script>
+
+</body>
+</html>
